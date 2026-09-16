@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="京王線の列車ダイヤと緩急接続をStorylineとして可視化します。">
+  <title>Keio Connection Storyline</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">KEIO CONNECTION STORYLINE</p>
+      <h1>列車の流れと、接続の瞬間。</h1>
+      <p class="lead">一本の線が一本の列車。横に駅、縦に時刻を取り、緩急接続をセッションとして重ねます。</p>
+    </div>
+    <div class="status-card" aria-live="polite">
+      <span class="status-dot"></span>
+      <div><small>DATA</small><strong id="dataStatus">デモダイヤ</strong></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="表示設定">
+      <div class="control-group grow">
+        <label for="token">ODPT Challenge アクセストークン</label>
+        <div class="token-row">
+          <input id="token" type="password" autocomplete="off" placeholder="トークンを入力（保存しません）">
+          <button id="loadOdpt" class="primary">ODPTから取得</button>
+        </div>
+      </div>
+      <div class="control-group compact">
+        <label for="startTime">表示開始</label>
+        <input id="startTime" type="time" value="07:00">
+      </div>
+      <div class="control-group compact">
+        <label for="endTime">表示終了</label>
+        <input id="endTime" type="time" value="09:00">
+      </div>
+      <div class="control-group compact">
+        <label for="connectionGap">接続上限 <span id="gapValue">6分</span></label>
+        <input id="connectionGap" type="range" min="1" max="12" value="6">
+      </div>
+      <div class="control-actions">
+        <button id="applyView">表示更新</button>
+        <button id="loadDemo" class="ghost">デモに戻す</button>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="表示概要">
+      <div><span id="trainCount">0</span><small>列車</small></div>
+      <div><span id="sessionCount">0</span><small>接続セッション</small></div>
+      <div><span id="stationCount">0</span><small>駅</small></div>
+      <p id="scopeText">平日朝・京王八王子 → 新宿</p>
+    </section>
+
+    <section class="legend" aria-label="凡例">
+      <div id="typeLegend" class="type-legend"></div>
+      <label class="switch"><input id="showSessions" type="checkbox" checked><span></span>接続セッション</label>
+      <label class="switch"><input id="showLabels" type="checkbox" checked><span></span>列車番号</label>
+    </section>
+
+    <section class="chart-shell">
+      <div class="chart-title">
+        <div><h2>平日上りダイヤ</h2><p>線を選択すると、その列車と接続だけを強調します。</p></div>
+        <div class="axis-note"><span>早い</span><i></i><span>遅い</span></div>
+      </div>
+      <div id="chartScroller" class="chart-scroller">
+        <svg id="chart" role="img" aria-label="京王線の列車ダイヤと接続セッション"></svg>
+      </div>
+      <div id="emptyState" class="empty-state" hidden>指定した時間帯に表示できる列車がありません。</div>
+    </section>
+
+    <aside id="detail" class="detail-panel" aria-live="polite">
+      <p class="eyebrow">SELECTION</p>
+      <h2>列車または接続を選択</h2>
+      <p>列車線をクリックすると停車時刻を、接続帯をクリックすると接続関係を確認できます。</p>
+    </aside>
+
+    <section class="method-note">
+      <h2>この可視化での「セッション」</h2>
+      <p>同一駅で先行する列車から後続の優等列車へ乗り換えられるダイヤ上の緩急接続を、自社列車間の接続セッションとして抽出します。ODPTが公式な接続IDを配信しているわけではないため、停車時刻・列車種別・進行方向・待ち時間から判定した結果です。</p>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
