@@ -2,6 +2,12 @@
 
 ![画面](og.png)
 
+## リンク
+
+<!-- readme-links:start -->
+- サイト：[https://on6848.github.io/storyline_train/](https://on6848.github.io/storyline_train/)
+<!-- readme-links:end -->
+
 京王線の列車ダイヤをStorylineとして表示するブラウザアプリです。
 
 - 1本の線 = 1本の列車
