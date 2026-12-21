@@ -2,6 +2,12 @@
 
 京王線の列車ダイヤを、緩急接続をセッションとする Storyline 可視化で描くブラウザーアプリである。
 
+**公開ページとリンク**
+
+<!-- readme-links:start -->
+- サイト：[https://on6848.github.io/storyline_train/](https://on6848.github.io/storyline_train/)
+<!-- readme-links:end -->
+
 ![画面](og.png)
 
 ## 概要
@@ -20,12 +26,6 @@
 | HTML・CSS | 画面の構成 |
 | ODPT API（`odpt:Railway`・`odpt:TrainTimetable`） | 京王線の駅順と列車時刻表の取得 |
 | GitHub Pages | 公開 |
-
-## リンク
-
-<!-- readme-links:start -->
-- サイト：[https://on6848.github.io/storyline_train/](https://on6848.github.io/storyline_train/)
-<!-- readme-links:end -->
 
 ## 図の読み方
 
