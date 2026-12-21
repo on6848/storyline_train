@@ -5,7 +5,7 @@
 **公開ページとリンク**
 
 <!-- readme-links:start -->
-- サイト：[https://on6848.github.io/storyline_train/](https://on6848.github.io/storyline_train/)
+- サイト：[Keio Connection Storyline](https://on6848.github.io/storyline_train/)
 <!-- readme-links:end -->
 
 ![画面](og.png)
