@@ -19,6 +19,20 @@
 
 ## 使った技術
 
+```mermaid
+flowchart LR
+  subgraph gh["GitHub Pages"]
+    site["HTML・CSS・JavaScript"]
+  end
+  odpt["ODPT API<br>駅順・列車時刻表"]
+  subgraph br["ブラウザ"]
+    js["JavaScript<br>時刻表の変換・接続の判定"] --> svg["SVG の図"]
+  end
+  site --> js
+  js -- "利用者のアクセストークン" --> odpt
+  odpt -- "JSON" --> js
+```
+
 | 技術 | 用途 |
 |---|---|
 | JavaScript（ライブラリなし） | 時刻表の変換、接続の判定、画面の操作 |
