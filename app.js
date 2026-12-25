@@ -45,7 +45,8 @@ function hhmm(value) {
 function localName(uri) { return decodeURIComponent(String(uri || "").split(":").pop().split(".").pop()); }
 function typeName(uri) {
   const raw = String(uri || "");
-  const map = [["Local","各停"],["Rapid","快速"],["SemiExpress","区間急行"],["Express","急行"],["SemiSpecialExpress","区間急行"],["SpecialExpress","特急"],["KeioLiner","京王ライナー"]];
+  // 部分一致で先頭から照合するため、ほかの名前を含む長い名前を先に並べる。
+  const map = [["Local","各停"],["Rapid","快速"],["SemiSpecialExpress","区間急行"],["SpecialExpress","特急"],["SemiExpress","区間急行"],["Express","急行"],["KeioLiner","京王ライナー"]];
   return (map.find(([key]) => raw.includes(key)) || [null,"その他"])[1];
 }
 function svgNode(tag, attrs = {}) {
