@@ -2,6 +2,7 @@
 
 const ODPT_BASE = "https://api.odpt.org/api/v4";
 const KEIO_RAILWAY = "odpt.Railway:Keio.Keio";
+const WEEKDAY_CALENDAR = "odpt.Calendar:Weekday";
 const TYPE_META = {
   "各停": { color: "#737b84", rank: 0 },
   "快速": { color: "#2472b5", rank: 1 },
@@ -86,7 +87,7 @@ function normalizedTrainsFromOdpt(rows, stations) {
 
 async function fetchOdpt(token) {
   const railwayUrl = `${ODPT_BASE}/odpt:Railway?owl:sameAs=${encodeURIComponent(KEIO_RAILWAY)}&acl:consumerKey=${encodeURIComponent(token)}`;
-  const timetableUrl = `${ODPT_BASE}/odpt:TrainTimetable?odpt:railway=${encodeURIComponent(KEIO_RAILWAY)}&acl:consumerKey=${encodeURIComponent(token)}`;
+  const timetableUrl = `${ODPT_BASE}/odpt:TrainTimetable?odpt:railway=${encodeURIComponent(KEIO_RAILWAY)}&odpt:calendar=${encodeURIComponent(WEEKDAY_CALENDAR)}&acl:consumerKey=${encodeURIComponent(token)}`;
   const [railwayRes, timetableRes] = await Promise.all([fetch(railwayUrl), fetch(timetableUrl)]);
   if (!railwayRes.ok || !timetableRes.ok) throw new Error(`ODPT API error (${railwayRes.status}/${timetableRes.status})`);
   const [railways, rows] = await Promise.all([railwayRes.json(), timetableRes.json()]);
